@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -182,7 +183,7 @@ public class RegistryDumperMod implements DedicatedServerModInitializer {
         JsonObject root = new JsonObject();
 
         for (DyeColor color : DyeColor.values()) {
-            int rawColor = color.getTextureDiffuseColor();
+            int rawColor = CommonColors.TEXTURE_TINT_COLORS.pick(color);
 
             // 6-digit RGB hex (#RRGGBB)
             String rgb = String.format("#%06X", rawColor & 0x00FFFFFF);
@@ -194,7 +195,7 @@ public class RegistryDumperMod implements DedicatedServerModInitializer {
             colorData.addProperty("hex", rgb);
             colorData.addProperty("argb", argb);
 
-            root.add(color.name().toLowerCase(Locale.ROOT), colorData);
+            root.add(color.getSerializedName(), colorData);
         }
 
         writeJson(root, path);
